@@ -3180,6 +3180,122 @@ body.in-sim .lab-dashboard.is-collapsed .live-indicator { line-height: 1; }
 #page-pathways .learning-path-choice:hover{transform:translateY(-1px);}
 #page-pathways .learning-path-choice.active{transform:none;}
 </style>
+
+<style id="pw-redesign">
+  /* PATHWAYS PAGE — aligned with Overview, Insights & About */
+  #page-pathways {
+    --ab-amber: #f5b94a;
+    --ab-violet: #a78bfa;
+    --ab-green: #6ee7a8;
+    --ab-pink: #ff8fb1;
+    background:
+      radial-gradient(900px 380px at 88% -60px, var(--ac-glow), transparent 70%),
+      linear-gradient(color-mix(in srgb, var(--ac) 5%, transparent) 1px, transparent 1px) 0 0 / 100% 44px,
+      linear-gradient(90deg, color-mix(in srgb, var(--ac) 5%, transparent) 1px, transparent 1px) 0 0 / 44px 100%;
+  }
+  :root[data-theme="light"] #page-pathways {
+    --ab-amber: #b86e00; --ab-violet: #6446d0; --ab-green: #0f8452; --ab-pink: #cf2f66;
+  }
+  #page-pathways .page-container { padding-top: 24px; padding-bottom: 64px; }
+  #page-pathways .pw-in { animation: pwRise .85s var(--ease-nixtio) var(--d, 0s) backwards; }
+  @keyframes pwRise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+
+  #page-pathways .pw-hero {
+    display: flex !important; position: relative; overflow: hidden; isolation: isolate;
+    align-items: flex-end; justify-content: space-between; gap: 32px;
+    padding: clamp(26px, 4.5vw, 56px); margin-bottom: 0; border-radius: 32px;
+    border: 1px solid var(--ln);
+    background:
+      radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--ab-violet) 22%, transparent), transparent 55%),
+      radial-gradient(ellipse at 12% 95%, color-mix(in srgb, var(--ab-amber) 16%, transparent), transparent 55%),
+      var(--surface-glass);
+  }
+  #page-pathways .pw-blob {
+    position: absolute; border-radius: 50%; filter: blur(50px); z-index: -1;
+    pointer-events: none; animation: pwFloat 15s ease-in-out infinite alternate;
+  }
+  #page-pathways .pw-blob.b1 { width: 320px; height: 320px; background: var(--ab-violet); right: -70px; top: -100px; opacity: .2; }
+  #page-pathways .pw-blob.b2 { width: 250px; height: 250px; background: var(--ab-amber); left: 20%; bottom: -120px; opacity: .16; animation-duration: 19s; animation-delay: -5s; }
+  #page-pathways .pw-blob.b3 { width: 200px; height: 200px; background: var(--ac); left: -50px; top: -60px; opacity: .14; animation-duration: 17s; animation-delay: -9s; }
+  @keyframes pwFloat { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-30px,24px) scale(1.1); } 100% { transform: translate(24px,-18px) scale(.95); } }
+  #page-pathways .pw-ring { position: absolute; border: 1px solid var(--ln-hover); border-radius: 50%; z-index: -1; pointer-events: none; }
+  #page-pathways .pw-ring.r1 { width: 120px; height: 120px; right: 28%; top: 12%; }
+  #page-pathways .pw-ring.r2 { width: 52px; height: 52px; right: 14%; bottom: 18%; }
+  #page-pathways .pw-hero h1 { margin: 0 0 14px; font-size: clamp(36px, 6.6vw, 84px); line-height: 1.02; letter-spacing: -.055em; font-weight: 800; }
+  #page-pathways .pw-hero h1 span { position: relative; display: inline-block; color: var(--ac); }
+  #page-pathways .pw-hero h1 span::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -.04em; height: .1em;
+    background: var(--ab-amber);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 3 Q3.5 0 7 3 T14 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0 / .23em .1em;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 3 Q3.5 0 7 3 T14 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0 / .23em .1em;
+    animation: insWave 1s linear infinite;
+  }
+  #page-pathways .pw-hero p:not(.eyebrow) { max-width: 560px; font-size: clamp(14px, 1.4vw, 16px); line-height: 1.7; color: var(--mu); margin: 0 0 22px; }
+  #page-pathways .pw-hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  #page-pathways .pw-hero .hud-stats { gap: 10px; flex-shrink: 0; }
+  #page-pathways .pw-hero .tele {
+    min-width: 96px; padding: 10px 16px 12px; border: 0; border-radius: 18px;
+    background: var(--c); color: var(--bg); transform: rotate(var(--r, 0deg));
+    transition: transform .45s var(--ease-spring); cursor: default;
+    animation: pwRise .85s var(--ease-nixtio) var(--d, 0s) backwards;
+  }
+  #page-pathways .pw-hero .tele:hover { transform: rotate(0deg) scale(1.08) translateY(-4px); }
+  #page-pathways .pw-hero .tele span { color: inherit; opacity: .78; font-weight: 600; }
+  #page-pathways .pw-hero .tele b { color: inherit; font-size: 24px; font-weight: 800; letter-spacing: -.04em; }
+  #page-pathways .pw-hero .tele:nth-child(1) { --c: var(--ac); --r: -3deg; --d: .35s; }
+  #page-pathways .pw-hero .tele:nth-child(2) { --c: var(--ab-amber); --r: 2deg; --d: .43s; }
+  #page-pathways .pw-hero .tele:nth-child(3) { --c: var(--ab-green); --r: -2deg; --d: .51s; }
+  #page-pathways .pw-hero .tele:nth-child(4) { --c: var(--ab-pink); --r: 3deg; --d: .59s; }
+
+  #page-pathways .pw-marquee {
+    margin: 14px 0 24px; overflow: hidden; border-block: 1px solid var(--ln); padding: 14px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  #page-pathways .pw-marquee-track { display: flex; width: max-content; animation: pwMarquee 40s linear infinite; }
+  #page-pathways .pw-marquee:hover .pw-marquee-track { animation-play-state: paused; }
+  #page-pathways .pw-mq-group { display: flex; flex-shrink: 0; }
+  #page-pathways .pw-mq-group span { position: relative; padding-right: 54px; white-space: nowrap; font-size: clamp(22px, 3.4vw, 38px); font-weight: 800; letter-spacing: -.05em; color: var(--ink); }
+  #page-pathways .pw-mq-group span::after { content: "✦"; position: absolute; right: 18px; top: 50%; translate: 0 -50%; font-size: .55em; color: var(--ab-violet); }
+  #page-pathways .pw-mq-group span.o { color: transparent; -webkit-text-stroke: 1.2px var(--ink); }
+  @keyframes pwMarquee { to { transform: translateX(-50%); } }
+
+  #page-pathways .pathways-library .hud-sec { margin-bottom: 14px; }
+  #page-pathways .pathways-library .hud-sec span {
+    padding: 7px 15px; border-radius: 99px; background: var(--ab-violet); color: var(--bg);
+    font-weight: 700; letter-spacing: .12em; transform: rotate(-1.2deg);
+    transition: transform .35s var(--ease-spring);
+  }
+  #page-pathways .pathways-library .hud-sec:hover span { transform: rotate(0deg) scale(1.04); }
+  #page-pathways .pathways-library .hud-sec small { padding: 3px 9px; border: 1px dashed var(--ab-violet); border-radius: 99px; color: var(--ab-violet); font-weight: 600; }
+  #page-pathways .learning-path-choice { background: var(--surface-glass) !important; backdrop-filter: blur(12px); }
+  #page-pathways .learning-path-choice.active {
+    border-color: var(--c, var(--ac)) !important;
+    background: color-mix(in srgb, var(--c, var(--ac)) 18%, var(--surface-1)) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, var(--ac)) 24%, transparent) !important;
+  }
+  #page-pathways .pathway-map-card, #page-pathways .pathway-explain-card {
+    border-radius: 26px; background: var(--surface-glass); backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); border: 1px solid var(--ln);
+    box-shadow: 0 18px 42px rgba(0,0,0,.2);
+  }
+  #page-pathways .pathway-empty { border: 1px dashed var(--ln-hover); border-radius: 26px; padding: 56px 24px; text-align: center; background: var(--surface-glass); }
+  #page-pathways .pathway-empty-icon { font-size: 40px; color: var(--ac); margin-bottom: 10px; }
+  @media (max-width: 900px) {
+    #page-pathways .pw-hero { flex-direction: column; align-items: flex-start; }
+    #page-pathways .pw-hero .hud-stats { width: 100%; }
+  }
+  @media (max-width: 600px) {
+    #page-pathways .pw-hero { padding: 26px 20px; border-radius: 24px; }
+    #page-pathways .pw-hero .hud-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #page-pathways .pw-hero .tele { min-width: 0; }
+    #page-pathways .pw-marquee { margin-bottom: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #page-pathways *, #page-pathways *::before, #page-pathways *::after { animation: none !important; }
+  }
+</style>
+
 </head>
 <body>
   <!-- PERSISTENT TOP NAVIGATION -->
@@ -3557,30 +3673,57 @@ body.in-sim .lab-dashboard.is-collapsed .live-indicator { line-height: 1; }
 @media(max-width:760px){#page-pathways .learning-path-list{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:8px}}
 </style>
   <div class="page-view" id="page-pathways">
-    <section class="pathways-page">
-      <div class="pw-banner">
-          <h1>Molecules don’t sit still.<br>Go <em>chase</em> them.</h1>
-          <p>Pick a route, then follow it organelle by organelle.</p>
-          <ul><li>6 routes</li><li>Step by step</li><li>Jump to the simulator</li></ul>
+    <div class="page-container">
+      <header class="hud-head pw-hero">
+        <span class="pw-blob b1"></span><span class="pw-blob b2"></span><span class="pw-blob b3"></span>
+        <span class="pw-ring r1"></span><span class="pw-ring r2"></span>
+        <div>
+          <p class="eyebrow pw-in" style="--d:.05s"><span>02 / PATHWAYS</span> INTERACTIVE LEARNING</p>
+          <h1 class="pw-in" style="--d:.15s">Explore <span>pathways.</span></h1>
+          <p class="pw-in" style="--d:.28s">Follow what happens inside a eukaryotic cell one step at a time. Pick a pathway, trace the organelles on the anatomical map, and see how every stage connects.</p>
+          <div class="pw-hero-cta pw-in" style="--d:.38s">
+            <a class="pill pill-solid" href="#simulator" data-route="simulator">
+              <span>Open in Simulator</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <a class="pill" href="#insights" data-route="insights">Tool Guide &amp; Q&amp;A</a>
+          </div>
         </div>
-        <div class="pathways-hero">
-        <div class="eyebrow">CELL BIOLOGY · INTERACTIVE LEARNING</div>
-        <h1>Explore <span>pathways.</span></h1>
-        <p>Follow what happens inside a cell, one step at a time. Choose a pathway, learn what each structure does, and see how the whole process fits together.</p>
-        <a class="btn-pill" href="#simulator" data-route="simulator">← Back to Simulator</a>
+        <div class="hud-stats">
+          <div class="tele"><span>GUIDES</span><b>6</b></div>
+          <div class="tele"><span>ORGANELLES</span><b>12</b></div>
+          <div class="tele"><span>MODE</span><b>STEP</b></div>
+          <div class="tele"><span>MAP</span><b>LIVE</b></div>
+        </div>
+      </header>
+
+      <div class="pw-marquee" aria-hidden="true">
+        <div class="pw-marquee-track">
+          <div class="pw-mq-group">
+            <span>ATP SYNTHESIS</span><span class="o">SECRETION</span><span>AUTOPHAGY</span><span class="o">Ca²⁺ SIGNALLING</span><span>MITOSIS PREP</span><span class="o">ROS DEFENCE</span>
+          </div>
+          <div class="pw-mq-group">
+            <span>ATP SYNTHESIS</span><span class="o">SECRETION</span><span>AUTOPHAGY</span><span class="o">Ca²⁺ SIGNALLING</span><span>MITOSIS PREP</span><span class="o">ROS DEFENCE</span>
+          </div>
+        </div>
       </div>
+
       <div class="pathways-learning-layout">
         <aside class="pathways-library">
-          <div class="panel-label"><span>CHOOSE A PATHWAY</span><small>6 LEARNING GUIDES</small></div>
+          <div class="hud-sec"><span>CHOOSE A PATHWAY</span><small>06 GUIDES</small></div>
           <div id="learningPathList" class="learning-path-list"></div>
         </aside>
         <main class="pathway-lesson" aria-live="polite">
           <div id="learningPathContent">
-            <div class="pathway-empty"><div class="pathway-empty-icon">◎</div><h2>Start with a pathway</h2><p>Select one of the learning guides to explore its stages, the organelles involved, and what changes in the cell.</p></div>
+            <div class="pathway-empty">
+              <div class="pathway-empty-icon">◎</div>
+              <h2>Start with a pathway</h2>
+              <p>Select one of the learning guides above to explore its stages, the organelles involved, and what changes in the cell.</p>
+            </div>
           </div>
         </main>
       </div>
-    </section>
+    </div>
   </div>
 
   <div class="page-view" id="page-insights">
@@ -3867,15 +4010,11 @@ body.in-sim .lab-dashboard.is-collapsed .live-indicator { line-height: 1; }
           <p class="ab-contact-sub">Bug reports, corrections, classroom use and “you should add ___” are all welcome. If you’re a student, teacher or researcher, I’d especially like to hear from you.</p>
           <div class="ab-contact-links">
             <!-- TODO: put your real email, LinkedIn and GitHub below. -->
-            <a class="pill pill-solid" href="mailto:?subject=Cell%20Lab%20feedback" data-ab-todo="email">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 7 9-7"/></svg>
-              <span>Email me</span>
-            </a>
-            <a class="pill" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener" data-ab-todo="linkedin">
+            <a class="pill" href="https://www.linkedin.com/in/satya-sesha-sri-chaitanya-angara-197606332/" target="_blank" rel="noopener" data-ab-todo="linkedin">
               <svg class="ico" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
               <span>LinkedIn</span>
             </a>
-            <a class="pill" href="https://github.com/YOUR-HANDLE" target="_blank" rel="noopener" data-ab-todo="github">
+            <a class="pill" href="https://github.com/S-S-Srichaitanya-angara" target="_blank" rel="noopener" data-ab-todo="github">
               <svg class="ico" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
               <span>GitHub</span>
             </a>
@@ -12191,105 +12330,6 @@ body.org-open #sim-section .desc{display:none!important}
 .stat .stat-more p{margin:0 0 6px;font-size:10px;line-height:1.5;color:var(--mu);text-transform:none;letter-spacing:0}
 .stat .spark{width:100%;height:48px;background:#0b0e14;border-radius:8px}
 @media(prefers-reduced-motion:reduce){.stat .ring .rv{transition:none}}
-</style>
-<!-- Styles: bold, playful Pathways page -->
-<style id="pathways-playful">
-html body #page-pathways{--c:#ffc247}
-html body #page-pathways .learning-path-list{gap:12px!important}
-html body #page-pathways .learning-path-choice{--c:#ffc247;border:2px solid var(--c)!important;border-radius:18px!important;background:color-mix(in srgb,var(--c) 12%,transparent)!important;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#000)!important;transition:transform .15s,box-shadow .15s}
-html body #page-pathways .learning-path-choice:nth-child(6n+2){--c:#a98bff}
-html body #page-pathways .learning-path-choice:nth-child(6n+3){--c:#4ee6a1}
-html body #page-pathways .learning-path-choice:nth-child(6n+4){--c:#ff7eb0}
-html body #page-pathways .learning-path-choice:nth-child(6n+5){--c:#52d6ff}
-html body #page-pathways .learning-path-choice:nth-child(6n){--c:#ff8a5c}
-html body #page-pathways .learning-path-choice .choice-no{background:var(--c)!important;color:#10121a!important}
-html body #page-pathways .learning-path-choice strong{font-size:13px!important;font-weight:800!important}
-@media(min-width:701px){html body #page-pathways .learning-path-choice{width:auto!important;min-width:max-content!important;max-width:none!important;flex:0 0 auto!important;padding-right:18px!important}html body #page-pathways .learning-path-choice strong{white-space:nowrap;overflow:visible!important}}
-html body #page-pathways .learning-path-choice:hover{transform:translateY(-3px) rotate(-1deg)}
-html body #page-pathways .learning-path-choice.active{background:var(--c)!important;transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000)!important}
-html body #page-pathways .learning-path-choice.active strong{color:#10121a!important}
-html body #page-pathways .learning-path-choice.active .choice-no{background:#10121a!important;color:var(--c)!important}
-/* The page accent follows the selected pathway */
-html body #page-pathways:has(.learning-path-choice:nth-child(2).active){--c:#a98bff}
-html body #page-pathways:has(.learning-path-choice:nth-child(3).active){--c:#4ee6a1}
-html body #page-pathways:has(.learning-path-choice:nth-child(4).active){--c:#ff7eb0}
-html body #page-pathways:has(.learning-path-choice:nth-child(5).active){--c:#52d6ff}
-html body #page-pathways:has(.learning-path-choice:nth-child(6).active){--c:#ff8a5c}
-html body #page-pathways .pw-head{border:0!important;padding:0!important}
-html body #page-pathways .pw-head h1{font-size:clamp(34px,6vw,64px)!important;font-weight:800!important;line-height:1.05!important;letter-spacing:-.02em;color:var(--c)!important}
-html body #page-pathways .pw-head p{font-size:16px!important}
-html body #page-pathways .pathway-map-card,html body #page-pathways .pathway-explain-card{border:3px solid var(--c)!important;border-radius:30px!important;box-shadow:8px 8px 0 color-mix(in srgb,var(--c) 35%,transparent)!important}
-html body #page-pathways .pathway-map-head h2,html body #page-pathways .pathway-explain-card h2{font-weight:800!important;font-size:clamp(22px,2.6vw,32px)!important}
-html body #page-pathways .pathway-progress-track{height:10px!important;border-radius:9px!important}
-html body #page-pathways .pathway-progress-track i{background:var(--c)!important}
-html body #page-pathways .pathway-result{border:2px dashed var(--c)!important;border-radius:18px!important;background:color-mix(in srgb,var(--c) 12%,transparent)!important}
-html body #page-pathways .pathway-step-number{width:42px!important;height:42px!important;border-radius:50%!important;font-size:16px!important;font-weight:800!important}
-html body #page-pathways .pathway-step-number.active{background:var(--c)!important;color:#10121a!important;transform:scale(1.15)}
-@media(max-width:700px){html body #page-pathways .pathway-map-card,html body #page-pathways .pathway-explain-card{box-shadow:4px 4px 0 color-mix(in srgb,var(--c) 35%,transparent)!important}}
-@media(prefers-reduced-motion:reduce){html body #page-pathways .learning-path-choice{transition:none}}
-</style>
-  <!-- Styles: bold, playful Pathways page -->
-<style id="pw-bold">
-  /* Hero banner with soft colour glows */
-  #page-pathways .pw-banner{margin:0 0 22px;padding:clamp(24px,5vw,56px);border:1px solid #ffffff1f;border-radius:28px;color:#f4f4f0;
-    background:radial-gradient(circle at 92% 8%,#8fd8e855,transparent 42%),radial-gradient(circle at 70% 100%,#ffbe4a33,transparent 40%),#0b0e14}
-  .pw-banner h1{margin:0;font-size:clamp(36px,6.4vw,80px);line-height:1.02;letter-spacing:-.045em;font-weight:800}
-  .pw-banner em{font-style:normal;color:#a9a4ff;text-decoration:underline wavy #8fd8e8 3px;text-underline-offset:8px}
-  .pw-banner p{margin:20px 0;color:#aeb4c0;font-size:17px}
-  /* Tilted sticker chips */
-  .pw-banner ul{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
-  .pw-banner li{padding:7px 14px;border-radius:8px;background:#a5dbea;color:#0b0e14;font:500 12px "DM Mono",monospace;rotate:-2.5deg}
-  .pw-banner li:nth-child(2){background:#ffbe4a;rotate:1.5deg}
-  .pw-banner li:nth-child(3){background:#ff9ab8;rotate:-1deg}
-  /* Bouncier route buttons and chunkier lesson cards */
-  #page-pathways .learning-path-choice{transition:translate .18s,rotate .18s}
-  #page-pathways .learning-path-choice:hover{translate:0 -4px;rotate:-1.5deg}
-  #page-pathways .pathway-workspace>*{border-width:2px;border-radius:26px;box-shadow:7px 7px 0 #ffffff14}
-  @media (prefers-reduced-motion:reduce){#page-pathways .learning-path-choice{transition:none}}
-</style>
-  <!-- Styles: pathways playful theme and motion -->
-<style id="pw-play">
-/* Same accent palette as the Insights and About pages */
-#page-pathways{--pw-pink:#ff8fb1;--pw-amber:#f5b94a;--pw-violet:#a78bfa;--pw-green:#6ee7a8}
-:root[data-theme="light"] #page-pathways{--pw-pink:#cf2f66;--pw-amber:#b86e00;--pw-violet:#6446d0;--pw-green:#0f8452}
-
-/* Big headline with a moving wavy underline */
-#page-pathways .pw-banner h1{font-size:clamp(36px,6.6vw,84px);line-height:1.04;letter-spacing:-.05em;font-weight:800}
-#page-pathways .pw-banner h1 em{color:var(--pw-pink);font-style:normal;text-decoration:underline wavy var(--pw-amber);text-decoration-thickness:4px;text-underline-offset:.14em}
-/* Fact chips become tilted stickers */
-#page-pathways .pw-banner li{border:2px solid var(--pw-violet);box-shadow:3px 3px 0 var(--pw-violet);rotate:-2deg;transition:rotate .3s var(--ease-spring),translate .3s var(--ease-spring)}
-#page-pathways .pw-banner li:nth-child(2){border-color:var(--pw-green);box-shadow:3px 3px 0 var(--pw-green);rotate:2deg}
-#page-pathways .pw-banner li:nth-child(3){border-color:var(--pw-pink);box-shadow:3px 3px 0 var(--pw-pink)}
-#page-pathways .pw-banner li:hover{rotate:0deg;translate:0 -3px}
-
-/* One colour per route */
-#page-pathways .learning-path-choice{--c:var(--pw-pink);transition:translate .3s var(--ease-spring),box-shadow .3s,background-color .3s}
-#page-pathways .learning-path-choice:nth-child(3n+2){--c:var(--pw-amber)}
-#page-pathways .learning-path-choice:nth-child(3n){--c:var(--pw-green)}
-#page-pathways .learning-path-choice .choice-no{background:var(--c);color:var(--bg);font-weight:800}
-#page-pathways .learning-path-choice:hover{translate:0 -3px;box-shadow:0 4px 0 var(--c)}
-#page-pathways .learning-path-choice.active{border-color:var(--c)!important;background:color-mix(in srgb,var(--c) 20%,transparent)!important;box-shadow:0 4px 0 var(--c)}
-#page-pathways button:active{scale:.96}
-
-/* Lesson header and map card */
-#page-pathways .pw-head{border-left:6px solid var(--pw-violet)}
-#page-pathways .pw-head h1{font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-.04em}
-#page-pathways .pathway-map-card{border:2px solid var(--pw-violet);box-shadow:8px 8px 0 color-mix(in srgb,var(--pw-violet) 35%,transparent)}
-/* Route line marches and the current stop pulses */
-#page-pathways .cellmap-route{stroke-dasharray:4 3;animation:pwMarch 1s linear infinite}
-#page-pathways .cellmap-org.current .org-stop{animation:pwPulse 1.6s ease-out infinite}
-
-/* Entrances: replay whenever a route or step is redrawn, or the page opens */
-#page-pathways .pw-banner>*{animation:pwRise .6s var(--ease-nixtio) backwards}
-#page-pathways .pw-banner>p{animation-delay:.08s}
-#page-pathways .pw-banner>ul{animation-delay:.16s}
-#page-pathways .pw-head{animation:pwRise .45s var(--ease-nixtio) backwards}
-#page-pathways .pathway-workspace>*{animation:pwRise .55s .08s var(--ease-nixtio) backwards}
-
-@keyframes pwRise{from{opacity:0;transform:translateY(18px)}}
-@keyframes pwMarch{to{stroke-dashoffset:-7}}
-@keyframes pwPulse{from{box-shadow:0 0 0 0 #f5b94acc}to{box-shadow:0 0 0 14px #f5b94a00}}
-@media(prefers-reduced-motion:reduce){#page-pathways *{animation:none!important;transition:none!important}}
 </style>
 </body>
 </html>
